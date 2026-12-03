@@ -19,7 +19,7 @@ html{scroll-behavior:smooth}
 .hero .intro,.hero .availability{animation:hero-fade .55s ease-out .28s both}
 .hero .availability{animation-delay:.38s}
 @keyframes hero-fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.results-strip{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:54px;background:transparent}
+.results-strip{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:54px;background:transparent}
 .results-strip>div{border-right:1px solid var(--line);min-width:0}
 .results-strip>div:last-child{border-right:0}
 .results-strip strong{font-size:clamp(34px,4.4vw,56px);font-variant-numeric:tabular-nums}
@@ -68,7 +68,7 @@ body[data-theme="dark"] .assessment-page .assessment-progress-track{background:#
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-title span,.hero .intro,.hero .availability{animation:none!important}.channel-track{animation:none!important}.reveal-ready [data-reveal]{opacity:1;transform:none;transition:none}.project[data-flip],.project{transition:none!important}.project:hover{transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-2px)}}
 
 /* Keep the result cells aligned with the full strip width. */
-.results-strip{width:100%;padding-inline:0!important;grid-template-columns:repeat(5,minmax(0,1fr));justify-content:stretch}
+.results-strip{width:100%;padding-inline:0!important;grid-template-columns:repeat(4,minmax(0,1fr));justify-content:stretch}
 .results-strip>div{width:auto;min-width:0}
 @media(max-width:700px){.results-strip{grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:0!important}}
 
