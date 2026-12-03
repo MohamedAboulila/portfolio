@@ -366,7 +366,7 @@
 
   function updateQuestionControls() {
     previousButton.disabled = (questionIndex === 0 && !interstitial) || saving || transitioning;
-    if (backInline) { backInline.hidden = questionIndex === 0 && !interstitial; backInline.disabled = previousButton.disabled; }
+    if (backInline) { backInline.hidden = true; backInline.disabled = true; }
     nextButton.disabled = (!selectedAnswer && !interstitial) || saving || transitioning;
   }
 
@@ -577,8 +577,7 @@
     scores.forEach(item => {
       const card = document.createElement("article");
       card.className = "assessment-score-card";
-      card.innerHTML = '<div class="assessment-score-card-top"><span class="assessment-result-label"></span><span class="assessment-score-state"></span></div><h3 class="serif"></h3><div class="assessment-score-number"></div><div class="assessment-score-rule" role="img"><i></i></div>';
-      card.querySelector(".assessment-result-label").textContent = item.title.toUpperCase();
+      card.innerHTML = '<div class="assessment-score-card-top"><span class="assessment-score-state"></span></div><h3 class="serif"></h3><div class="assessment-score-number"></div><div class="assessment-score-rule" role="img"><i></i></div>';
       card.querySelector(".assessment-score-state").textContent = item.state;
       card.querySelector("h3").textContent = item.title;
       card.querySelector(".assessment-score-number").textContent = item.score.toFixed(1);
