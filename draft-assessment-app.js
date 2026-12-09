@@ -338,10 +338,39 @@
     try { return JSON.parse(sessionStorageAdapter.getItem(CONTEXT_KEY) || "null"); } catch (_) { return null; }
   }
   function contextField(key) { return document.querySelector("#context-" + key); }
+  const CONTEXT_LABELS = { type: "Business type", size: "Business size", channel: "Main way you get customers today" };
+  let contextAttempted = false;
+  function listSentence(items) {
+    if (!items.length) return "";
+    if (items.length === 1) return items[0];
+    return items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+  }
+  function contextMissing() {
+    return ["type", "size", "channel"].filter(key => { const field = contextField(key); return !field || !field.value; });
+  }
+  function markContextFields() {
+    const missing = contextMissing();
+    ["type", "size", "channel"].forEach(key => {
+      const field = contextField(key);
+      if (!field) return;
+      const wrap = field.closest(".assessment-context-field");
+      const empty = missing.indexOf(key) !== -1;
+      if (wrap) wrap.classList.toggle("is-missing", empty && contextAttempted);
+      if (empty && contextAttempted) field.setAttribute("aria-invalid", "true"); else field.removeAttribute("aria-invalid");
+    });
+    return missing;
+  }
   function updateContextControls() {
     const button = document.querySelector("#context-continue");
     if (!button) return;
-    button.disabled = !["type", "size", "channel"].every(key => { const field = contextField(key); return field && field.value; });
+    // The button stays tappable in every state. A tap with gaps explains what is missing
+    // instead of leaving the visitor pressing a dead control.
+    button.disabled = false;
+    const missing = markContextFields();
+    const node = document.querySelector("#context-error");
+    if (node && contextAttempted) {
+      node.textContent = missing.length ? "Still needed: " + listSentence(missing.map(key => CONTEXT_LABELS[key])) + "." : "";
+    }
   }
   function scrollToContext() {
     if (!contextSection) return;
@@ -368,21 +397,32 @@
   async function submitContext() {
     const button = document.querySelector("#context-continue");
     const errorNode = document.querySelector("#context-error");
+    const missing = contextMissing();
+    if (missing.length) {
+      contextAttempted = true;
+      updateContextControls();
+      const first = contextField(missing[0]);
+      if (first) first.focus({ preventScroll: true });
+      return;
+    }
     const context = {
       business_type: contextField("type").value,
       business_size: contextField("size").value,
       main_channel: contextField("channel").value
     };
-    if (!context.business_type || !context.business_size || !context.main_channel) {
-      errorNode.textContent = "Pick all three to continue.";
-      return;
-    }
+    contextAttempted = false;
     button.disabled = true;
     errorNode.textContent = "";
-    sessionStorageAdapter.setItem(CONTEXT_KEY, JSON.stringify(context));
-    await recordEvent("context", context);
-    contextSection.hidden = true;
-    showQuestionnaire();
+    try {
+      sessionStorageAdapter.setItem(CONTEXT_KEY, JSON.stringify(context));
+      await recordEvent("context", context);
+      contextSection.hidden = true;
+      showQuestionnaire();
+    } catch (error) {
+      errorNode.textContent = "We couldn’t save that. Check your connection and try again.";
+    } finally {
+      button.disabled = false;
+    }
   }
   function wireContext() {
     if (!contextSection) return;
@@ -422,6 +462,8 @@
     codeLabel.textContent = currentAssessment ? "ID " + currentAssessment.assessment_id : "";
     updateQuestionControls();
     nextButton.innerHTML = questionIndex === questions.length - 1 ? "See my growth profile <span>→</span>" : "Continue <span>→</span>";
+    answerHint.classList.remove("is-error");
+    optionsNode.classList.remove("is-missing");
     answerHint.textContent = revisionQuestion
       ? "You’re revisiting this answer. Continue when you’re ready."
       : "Select one answer to continue.";
@@ -450,6 +492,8 @@
           option.setAttribute("aria-pressed", String(active));
         });
         updateQuestionControls();
+        answerHint.classList.remove("is-error");
+        if (optionsNode) optionsNode.classList.remove("is-missing");
         answerHint.textContent = revisionQuestion
           ? (answers[questionId] === value ? "Answer selected. Continue when you’re ready." : "Answer changed. Continue when you’re ready.")
           : "Answer selected. Press Continue when you’re ready.";
@@ -461,7 +505,8 @@
   function updateQuestionControls() {
     previousButton.disabled = (questionIndex === 0 && !interstitial) || saving || transitioning;
     if (backInline) { backInline.hidden = true; backInline.disabled = true; }
-    nextButton.disabled = (!selectedAnswer && !interstitial) || saving || transitioning;
+    // Continue stays tappable without an answer; tapping then names what is missing.
+    nextButton.disabled = saving || transitioning;
   }
 
   async function transitionToQuestion(nextIndex) {
@@ -624,6 +669,56 @@
     return score < 3.5 ? "Reactive" : (score < 4.5 ? "Building" : "Compounding");
   }
 
+  // One object per pillar so the copy is easy to edit or cut without touching markup.
+  const PILLAR_BLOCKS = {
+    strategy: {
+      headline: "Strategy is where you’re losing ground.",
+      meaning: "You don’t have a clear picture of who you’re for and why they’d pick you, so everything downstream argues with itself.",
+      fix: "Pick one audience and one reason to choose you, write it down, and make the next three months answer to it.",
+      leak: "The leak shows in the message more than the channel. Your best customers should describe you the way you describe yourself, and mostly they don’t."
+    },
+    acquisition: {
+      headline: "Acquisition is where you’re losing ground.",
+      meaning: "Too few of the right people coming in, and more budget before that just buys the same problem at a higher price.",
+      fix: "Prove one channel works before adding a second, and fix the message on it before you touch the spend.",
+      leak: "The leak is between the ad and the first real conversation, not at the end."
+    },
+    conversion: {
+      headline: "Conversion is where you’re losing ground.",
+      meaning: "People arrive and leave without acting, so you’re paying for traffic that goes nowhere.",
+      fix: "Fix the page they land on before you spend more sending people to it.",
+      leak: "The leak is where they leave, not what they click. The drop between landing and starting is usually the offer, not the design."
+    },
+    retention: {
+      headline: "Retention is where you’re losing ground.",
+      meaning: "You’re working to replace customers you already had, which is the most expensive way to grow.",
+      fix: "Find the moment people stop coming back and fix that moment before chasing new ones.",
+      leak: "The leak is in the second purchase or the second month, not the first. The first is marketing, the second is the follow-up."
+    },
+    analytics: {
+      headline: "Analytics is where you’re losing ground.",
+      meaning: "You can’t tell which of your work is doing anything, so budget follows whatever is loudest.",
+      fix: "Pick the one number that decides whether the month worked, and track it the same way every month.",
+      leak: "The leak is rarely missing data. It’s two people counting the same thing differently. Make your numbers agree before adding more."
+    },
+    experimentation: {
+      headline: "Experimentation is where you’re losing ground.",
+      meaning: "You change things but can’t say which change caused what, so you can’t repeat a win.",
+      fix: "One test at a time, with the call on what counts as a win decided before you start.",
+      leak: "The leak is in the setup, not the idea. If no decision was attached in advance, it wasn’t a test."
+    },
+    fallback: {
+      headline: "Nothing is broken enough to name, which usually means the constraint is in how the parts connect rather than in any one of them.",
+      meaning: "",
+      fix: "Pick the weakest link anyway and hold it for a month instead of spreading effort evenly.",
+      leak: "Look at the handoffs, where one stage’s output becomes the next one’s input. That’s where the quiet losses sit."
+    }
+  };
+  function pillarBlockFor(signals) {
+    if (signals.spread < 0.45 || signals.primary.length !== 1) return PILLAR_BLOCKS.fallback;
+    return PILLAR_BLOCKS[signals.primary[0]] || PILLAR_BLOCKS.fallback;
+  }
+
   function recommendationsFor(resultsByCategory) {
     const values = categories.map(item => ({ ...item, score: Number(resultsByCategory[item.key + "_score"]) }));
     const minScore = Math.min(...values.map(item => item.score));
@@ -681,8 +776,13 @@
       scoreGrid.append(card);
     });
     const next = recommendationsFor(Object.fromEntries(scores.map(item => [item.key + "_score", item.score])));
-    document.querySelector("#result-first-title").textContent = next.title;
-    document.querySelector("#result-first-copy").textContent = next.copy;
+    const block = pillarBlockFor(signals);
+    document.querySelector("#result-first-title").textContent = block.headline;
+    const meaningNode = document.querySelector("#result-first-copy");
+    meaningNode.textContent = block.meaning;
+    meaningNode.hidden = !block.meaning;
+    document.querySelector("#result-first-fix").textContent = block.fix;
+    document.querySelector("#result-first-leak").textContent = block.leak;
     const investigations = document.querySelector("#result-investigations");
     investigations.replaceChildren();
     next.items.forEach((item, index) => {
@@ -802,7 +902,16 @@
       await leaveInterstitial(questionIndex + 1);
       return;
     }
-    if (!selectedAnswer || saving) return;
+    if (!selectedAnswer) {
+      if (saving || transitioning) return;
+      answerHint.textContent = "Pick one answer to continue.";
+      answerHint.classList.add("is-error");
+      if (optionsNode) optionsNode.classList.add("is-missing");
+      const firstOption = optionsNode ? optionsNode.querySelector(".assessment-option") : null;
+      if (firstOption) firstOption.focus({ preventScroll: true });
+      return;
+    }
+    if (saving) return;
     if (autoAdvanceTimer) {
       window.clearTimeout(autoAdvanceTimer);
       autoAdvanceTimer = null;
