@@ -26,6 +26,13 @@
   .assessment-context-field select{width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--line,#d7dbe6);border-radius:2px;background:var(--surface,#fff);color:inherit;font:16px/1.3 inherit;text-transform:none;letter-spacing:0}
   .assessment-context-field select:focus-visible{outline:2px solid var(--green,#1f7a4d);outline-offset:2px}
   #context-continue{justify-self:start;margin-top:4px}
+  #result-first-copy,#result-first-fix,#result-first-leak{margin:12px 0 0;max-width:56ch}
+  #answer-hint.is-error{color:#c0392b;font-weight:600}
+  #answer-options.is-missing .assessment-option{border-color:#c0392b}
+  .assessment-context-field.is-missing>span{color:#c0392b}
+  .assessment-context-field.is-missing select{border-color:#c0392b}
+  body[data-theme="dark"] #answer-hint.is-error,
+  body[data-theme="dark"] .assessment-context-field.is-missing>span{color:#ff9a8a}
   @media(max-width:720px){.assessment-context-field select{font-size:16px;min-height:56px}}
 </style>
 </head>
@@ -172,6 +179,8 @@
           <div class="eyebrow">A useful place to begin</div>
           <h2 class="serif" id="result-first-title">The constraint determines the next move.</h2>
           <p id="result-first-copy">Your responses don’t point to a single obvious constraint.</p>
+          <p id="result-first-fix"></p>
+          <p id="result-first-leak"></p>
         </div>
         <div class="assessment-investigation">
           <span class="assessment-result-label">QUESTIONS TO INVESTIGATE NEXT</span>
@@ -211,7 +220,7 @@
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
-<script src="draft-assessment-app.js?v=1"></script>
+<script src="draft-assessment-app.js?v=2"></script>
 <script src="portfolio-enhancements.js?v=20261125-copy" defer></script>
 <script src="portfolio-ar.js?v=20261209-context" defer></script>
 </body>
