@@ -72,6 +72,17 @@
 @media(prefers-reduced-motion:reduce){.orbit-a,.orbit-b{animation:none!important}.project,.work-filter{transition:none!important}.project:hover{transform:perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))}.project:after{display:none}}
 
   .project[hidden]{display:none!important}
+  .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .offer{border:1px solid var(--line);padding:24px;background:#ffffff45;display:flex;flex-direction:column}
+  .offer-num{font:10px var(--mono);color:var(--green);letter-spacing:.1em}
+  .offer h3{font:500 24px var(--serif);letter-spacing:-.03em;margin:14px 0 8px}
+  .offer p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.6}
+  .offer ul{margin:auto 0 0;padding:0;list-style:none}
+  .offer li{font-size:12px;color:var(--ink);padding:8px 0 8px 20px;border-top:1px solid var(--line);position:relative}
+  .offer li:before{content:"\2713";position:absolute;left:0;color:var(--green)}
+  @media(max-width:850px){.offers{grid-template-columns:1fr}}
+  body[data-theme="dark"] .offer{background:linear-gradient(145deg,#1c2a34,#15232c);box-shadow:0 10px 28px #0003}
+  body[data-theme="dark"] .offer li:before{color:#55bac0}
   </style>
   <style>
     .results-strip{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 52px;border-block:1px solid var(--line)}.results-strip div{padding:18px 20px;border-right:1px solid var(--line)}.results-strip div:last-child{border:0}.results-strip strong{display:block;font:500 28px var(--serif);letter-spacing:-.04em;color:var(--green)}.results-strip span{display:block;font:10px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.work-intro{max-width:700px;color:var(--muted);font-size:15px;margin:-12px 0 28px}.tool-note{color:var(--muted);font-size:13px;margin-top:14px}.project p b{color:var(--ink);font-weight:600}.navlinks{gap:20px;font-size:12px}@media(max-width:850px){.results-strip div{padding:14px 12px}.results-strip strong{font-size:23px}.navlinks{gap:12px}}@media(max-width:700px){.results-strip{grid-template-columns:repeat(2,1fr);margin-bottom:35px}.results-strip div:nth-child(2){border-right:0}.results-strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}.results-strip div:last-child:nth-child(odd){grid-column:1/-1;text-align:center;align-items:center;border-right:0;border-bottom:0}.navlinks{gap:10px;font-size:10px;flex-wrap:wrap;justify-content:flex-end}}
@@ -135,8 +146,18 @@
           <a class="btn btn-primary" href="assessment.html">Start the assessment</a>
         </div>
       </section>
+      <section class="section" id="services">
+        <div class="section-head"><h2>What I sell</h2><span class="section-note">03 / WORK WITH ME</span></div>
+        <p class="work-intro">Three ways to work with me, quoted per project. Not sure which one fits? Take the free assessment and we will figure it out from your answers.</p>
+        <div class="offers">
+          <div class="offer"><span class="offer-num">01</span><h3>Growth audit</h3><p>Two weeks. I go through your funnel and your analytics, find where the money leaks, and hand you a fix list in priority order.</p><ul><li>Full-funnel review</li><li>Tracking and analytics check</li><li>Prioritized action list</li></ul></div>
+          <div class="offer"><span class="offer-num">02</span><h3>Paid media sprint</h3><p>One month. I take over your paid channels, rebuild the campaigns around the numbers that matter, and report every week.</p><ul><li>Campaign rebuild</li><li>Weekly reporting</li><li>ROAS and ACOS focus</li></ul></div>
+          <div class="offer"><span class="offer-num">03</span><h3>Measurement setup</h3><p>Dashboards that tell the truth. GA4, tracking and reporting your team will actually open.</p><ul><li>GA4 and tag setup</li><li>KPI dashboards</li><li>Handover your team can run</li></ul></div>
+        </div>
+      </section>
+
       <section class="section" id="experience">
-        <div class="section-head"><h2>Experience</h2><span class="section-note">03 / WHERE I’VE BEEN</span></div>
+        <div class="section-head"><h2>Experience</h2><span class="section-note">04 / WHERE I’VE BEEN</span></div>
         <div class="experience experience-current"><div class="exp-date">Mid Aug 2026 — Present</div><span class="exp-mark" aria-hidden="true">HH</span><div><div class="exp-title">Performance Marketing &amp; Analytics Specialist</div><div class="exp-place">Hands of Hope · Cairo, Egypt</div></div></div>
         <div class="experience"><div class="exp-date">Mar — Mid Aug 2026</div><span class="exp-mark" aria-hidden="true">FS</span><div><div class="exp-title">Marketing Manager</div><div class="exp-place">Faisal Brokerage Company · Giza, Egypt</div></div></div>
         <div class="experience"><div class="exp-date">Nov 2025 — Feb 2026 · Freelance</div><span class="exp-mark" aria-hidden="true">P&amp;G</span><div><div class="exp-title">Freelance E-commerce Campaigns</div><div class="exp-place">Publicis Groupe · P&amp;G accounts · Cairo, Egypt</div></div></div>
@@ -147,7 +168,7 @@
         <div class="experience"><div class="exp-date">Jun 2021 — Feb 2022</div><span class="exp-mark" aria-hidden="true">R</span><div><div class="exp-title">Digital Marketing Specialist</div><div class="exp-place">Redot Advertising Agency · Ramallah, Palestine</div></div></div>
         <div class="experience"><div class="exp-date">2020 — 2021</div><span class="exp-mark" aria-hidden="true">CC</span><div><div class="exp-title">Social Media Moderator</div><div class="exp-place">Commerce Consult · Los Angeles, California</div></div></div>
       </section>
-      <section class="section" id="expertise"><div class="section-head"><h2>Education &amp; toolkit</h2><span class="section-note">04 / FOUNDATIONS</span></div><div class="about-grid"><div><div class="exp-title">Bachelor of Commerce (B.Com), Business Administration</div><div class="exp-place">Mansoura University · 2020–2024</div><p class="tool-note">6+ years across startups, agencies, and corporate brands. Bilingual in Arabic and English.</p><p class="tool-note">Certified in Google Ads Search, Amazon Sponsored Ads Advanced, Amazon Ads Foundations, HubSpot SEO and Semrush Technical SEO.</p></div><div><div class="exp-title">Channels, analytics &amp; platforms</div><div class="skill-groups"><div class="skill-group"><span class="skill-label">Paid acquisition</span><div class="tags"><span class="tag">Amazon Ads</span><span class="tag">Meta Ads</span><span class="tag">YouTube Ads</span><span class="tag">Google Ads</span></div></div><div class="skill-group"><span class="skill-label">Analytics</span><div class="tags"><span class="tag">GA4</span><span class="tag">Microsoft Clarity</span><span class="tag">Dashboards</span><span class="tag">SEO</span></div></div><div class="skill-group"><span class="skill-label">Social &amp; content</span><div class="tags"><span class="tag">TikTok</span><span class="tag">Instagram</span><span class="tag">LinkedIn</span><span class="tag">YouTube Shorts</span></div></div></div></div></div></section>
+      <section class="section" id="expertise"><div class="section-head"><h2>Education &amp; toolkit</h2><span class="section-note">05 / FOUNDATIONS</span></div><div class="about-grid"><div><div class="exp-title">Bachelor of Commerce (B.Com), Business Administration</div><div class="exp-place">Mansoura University · 2020–2024</div><p class="tool-note">6+ years across startups, agencies, and corporate brands. Bilingual in Arabic and English.</p><p class="tool-note">Certified in Google Ads Search, Amazon Sponsored Ads Advanced, Amazon Ads Foundations, HubSpot SEO and Semrush Technical SEO.</p></div><div><div class="exp-title">Channels, analytics &amp; platforms</div><div class="skill-groups"><div class="skill-group"><span class="skill-label">Paid acquisition</span><div class="tags"><span class="tag">Amazon Ads</span><span class="tag">Meta Ads</span><span class="tag">YouTube Ads</span><span class="tag">Google Ads</span></div></div><div class="skill-group"><span class="skill-label">Analytics</span><div class="tags"><span class="tag">GA4</span><span class="tag">Microsoft Clarity</span><span class="tag">Dashboards</span><span class="tag">SEO</span></div></div><div class="skill-group"><span class="skill-label">Social &amp; content</span><div class="tags"><span class="tag">TikTok</span><span class="tag">Instagram</span><span class="tag">LinkedIn</span><span class="tag">YouTube Shorts</span></div></div></div></div></div></section>
       <section class="contact" id="contact"><div class="wrap contact-row"><div><div class="label">Free 15-question growth assessment</div><h2>Find what may be holding your growth back.</h2><p class="contact-copy">I’ll help you get a clearer read on your growth system, spot where to focus, and decide what to investigate next.</p></div><div class="contact-actions"><a class="contact-link" href="assessment.html">Start my Growth Assessment </a><a class="contact-email" href="mailto:Mohamedabolila00@outlook.com">Or email me</a></div></div></section>
     </main>
   </header>
