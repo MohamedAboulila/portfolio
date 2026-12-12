@@ -20,6 +20,22 @@
 <link rel="stylesheet" href="assessment.css?v=b9">
 <link rel="stylesheet" href="portfolio-enhancements.css?v=20261203-fix">
 
+<style>
+  /* Question heading scale so the longest question and all five answers fit on one screen. */
+  #assessment-workspace{padding-top:32px}
+  #assessment-workspace .assessment-progress-track{margin:0 0 18px}
+  #assessment-workspace .assessment-question-copy h2{font-size:clamp(26px,3.4vw,46px);line-height:1.08;margin:8px 0 6px}
+  #assessment-workspace .assessment-question-copy p{margin:0;font-size:14px;line-height:1.5}
+  @media(max-width:760px){
+    #assessment-workspace{padding-top:6px}
+    #assessment-workspace .assessment-progress-row{margin:0 0 6px}
+    #assessment-workspace .assessment-progress-track{margin:0 0 10px}
+    #assessment-workspace .assessment-question-layout{margin-top:0;gap:10px}
+    #assessment-workspace .assessment-question-copy .eyebrow{margin-bottom:2px}
+    #assessment-workspace .assessment-question-copy h2{font-size:clamp(20px,5.4vw,24px);line-height:1.12;margin:4px 0 4px}
+    #assessment-workspace .assessment-question-copy p{margin:0;font-size:12.5px;line-height:1.4}
+  }
+</style>
 </head>
 <body class="assessment-page">
 <header class="site-header">
